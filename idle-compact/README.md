@@ -12,7 +12,7 @@ Inside Claude Code:
 ```
 
 ```
-/plugin install idle-compact@srit-mods
+/plugin install idle-compact@inkstone
 ```
 
 Open sessions pick it up after a restart. Tested on Claude Code 2.1.331.

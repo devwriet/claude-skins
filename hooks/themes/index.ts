@@ -4,6 +4,7 @@ import dracula from './dracula'
 import everforest from './everforest'
 import github from './github'
 import gruvbox from './gruvbox'
+import inkwash from './inkwash'
 import kanagawa from './kanagawa'
 import mocha from './mocha'
 import mono from './mono'
@@ -25,6 +26,7 @@ export const SKINS: readonly Skin[] = [
   gruvbox,
   catppuccin,
   mocha,
+  inkwash,
   rosePine,
   everforest,
   oneDark,
