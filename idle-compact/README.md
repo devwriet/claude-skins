@@ -32,7 +32,7 @@ It assumes the 1-hour prompt cache. Check `/usage` first: on the 5-minute cache,
 Claude Code's own idle compaction covers contexts over 200K. This mod covers 50K to 200K, and the times
 the built-in one does not fire.
 
-A reload, a restart or a resume starts the 55 minutes again, and cannot tell that an older cache has expired.
+Only a completed main turn starts the 55-minute countdown; resuming a session waits for that turn.
 
 ## Countdown in the status line (optional, macOS and Linux)
 

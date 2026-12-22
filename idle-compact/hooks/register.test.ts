@@ -198,14 +198,24 @@ test('a real compaction reports the minutes idle in a toast and the status line'
   expect(shown).toContain(FILE + 'done 55 150')
 })
 
-test('a reload mid-idle re-arms the countdown', async ($, on) => {
+test('session start alone does not arm the countdown', async ($, on) => {
   const { clock, count, shown } = await setup(on, 150_000)
-  // @ts-ignore: a reload runs session.start again with no turn.complete after it
   on('session.start', (_: any, e: any) => ({ cwd: e.cwd }))
   await $.session.start?.({ cwd: '/tmp', surface: 'terminal', isInteractive: true })
   expect(shown).toContain('status:undefined') // clears what an older build pinned
   await clock.advance(56 * MIN)
-  expect(count()).toBe(1)
+  expect(count()).toBe(0)
+})
+
+test('session start clears the persisted countdown status', async ($, on) => {
+  const { clock, shown } = await setup(on, 150_000)
+  on('session.start', (_: any, e: any) => ({ cwd: e.cwd }))
+  // @ts-ignore
+  await $.turn.complete?.({ reason: 'end_turn', answer: 'x' })
+  await clock.settle()
+  expect(shown.at(-1)).toMatch(/:armed \d+$/)
+  await $.session.start?.({ cwd: '/tmp', surface: 'terminal', isInteractive: true })
+  expect(shown).toContain(FILE)
 })
 
 test('the gate reads the current breakdown, not the stale last-request count', async ($, on) => {

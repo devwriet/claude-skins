@@ -88,11 +88,11 @@ export const register: Register = on => {
     return next(e)
   })
 
-  // A reload (any edit to this mod) wipes the timer, and the turn that ended before it never
-  // fires turn.complete again. Re-arm on load; the size gate makes a fresh session a no-op.
+  // A resumed session may have lost its prompt cache, so wait for a main turn to finish.
   on('session.start', async ($, e, next) => {
+    stop()
+    await show($, '')
     $.ui.status(undefined) // a pinned status outlives a reload; older builds used one
-    await arm($)
     return next(e)
   })
 
